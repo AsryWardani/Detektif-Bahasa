@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0" />
+  <meta name="description" content="Game edukasi Bahasa Indonesia: Kalimat Langsung & Tak Langsung untuk SD">
+  <title>Detektif Bahasa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive, sans-serif;
+      background: linear-gradient(135deg, #a8e6cf, #dcedc1, #ffd3b6);
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      height: 95vh;
+      max-height: 850px;
+      background: white;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #e74c3c;
+      font-size: 1.5em;
+      margin: 8px 0;
+      line-height: 1.3;
+    }
+
+    .intro {
+      background: #fff9c4;
+      padding: 10px;
+      border-radius: 14px;
+      margin: 12px 0;
+      font-size: 0.9em;
+      line-height: 1.4;
+    }
+
+    .characters {
+      display: flex;
+      justify-content: space-around;
+      margin: 12px 0;
+      font-size: 1.7em;
+    }
+
+    .game {
+      background: #e3f2fd;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 12px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kalimat {
+      font-size: 1.25em;
+      margin: 14px 0;
+      padding: 12px;
+      background: #f0f4c3;
+      border-radius: 12px;
+      min-height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .btn {
+      padding: 13px 10px;
+      margin: 7px 10px;
+      font-size: 1.05em;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      transition: transform 0.1s;
+      flex: 1;
+      max-width: 190px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-langsung { background: #ffcc80; color: #e65100; }
+    .btn-taklangsung { background: #b39ddb; color: #4527a0; }
+
+    .feedback {
+      font-size: 1.15em;
+      margin: 12px 0;
+      min-height: 26px;
+      font-weight: bold;
+      padding: 6px;
+    }
+
+    .stars {
+      font-size: 1.7em;
+      color: gold;
+      margin: 8px 0;
+    }
+
+    .tree {
+      font-size: 2.8em;
+      margin: 8px 0;
+      transition: all 0.5s;
+    }
+
+    footer {
+      margin-top: 8px;
+      font-size: 0.85em;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <h1>🌟 Detektif Bahasa 🌟</h1>
+    
+    <div class="intro">
+      <p>Bantu Pak Titik (.), Bu Koma (,), dan Si Tanda Petik (“…”)!</p>
+      <p><strong>Langsung</strong> = seperti rekaman suara!<br>
+      <strong>Tak langsung</strong> = seperti laporan cerita!</p>
+    </div>
+
+    <div class="characters">
+      <span>🤓</span>
+      <span>👩‍🏫</span>
+      <span>💬</span>
+    </div>
+
+    <div class="game">
+      <h2>🎮 Tebak Kalimat Rahasia!</h2>
+      <p>Pilih: Kalimat ini <strong>langsung</strong> atau <strong>tak langsung</strong>?</p>
+      
+      <div class="kalimat" id="soal">“Aku ingin es krim!” kata Rani.</div>
+      
+      <div style="display:flex; flex-direction:column; gap:8px; margin:12px 0;">
+        <button class="btn btn-langsung" onclick="cekJawaban('langsung')">Kalimat Langsung</button>
+        <button class="btn btn-taklangsung" onclick="cekJawaban('taklangsung')">Kalimat Tak Langsung</button>
+      </div>
+      
+      <div class="feedback" id="feedback"></div>
+      
+      <button class="btn" style="background:#81c784; color:white;" onclick="nextSoal()">Soal Berikutnya ➡️</button>
+    </div>
+
+    <div class="stars" id="bintang">⭐</div>
+    <div class="tree" id="pohon">🌱</div>
+
+    <footer>
+      💬✨ Ayo jadi Detektif Bahasa!
+    </footer>
+  </div>
+
+  <script>
+    const soalList = [
+      { teks: '“Aku ingin es krim!” kata Rani.', jawaban: 'langsung' },
+      { teks: 'Ibu berkata bahwa dia sedang memasak.', jawaban: 'taklangsung' },
+      { teks: '“Jangan lupa belajar!” pesan Ayah.', jawaban: 'langsung' },
+      { teks: 'Ani mengatakan bahwa ia suka membaca buku.', jawaban: 'taklangsung' },
+      { teks: '“Hari ini cerah sekali!” seru Budi.', jawaban: 'langsung' },
+      { teks: 'Guru menjelaskan bahwa kalimat tak langsung tidak pakai tanda petik.', jawaban: 'taklangsung' }
+    ];
+
+    let indexSoal = 0;
+    let bintang = 1;
+
+    const elemSoal = document.getElementById('soal');
+    const elemFeedback = document.getElementById('feedback');
+    const elemBintang = document.getElementById('bintang');
+    const elemPohon = document.getElementById('pohon');
+
+    function tampilkanSoal() {
+      elemSoal.textContent = soalList[indexSoal].teks;
+      elemFeedback.textContent = '';
+    }
+
+    function cekJawaban(jawabanUser) {
+      const benar = (jawabanUser === soalList[indexSoal].jawaban);
+      
+      if (benar) {
+        elemFeedback.innerHTML = '✅ Hebat! Jawabanmu benar! 🎉';
+        elemFeedback.style.color = '#2e7d32';
+        bintang++;
+        elemBintang.textContent = '⭐'.repeat(Math.min(bintang, 10));
+        updatePohon();
+      } else {
+        elemFeedback.innerHTML = '❌ Oops! Coba lagi, ya! 😊';
+        elemFeedback.style.color = '#c62828';
+      }
+    }
+
+    function nextSoal() {
+      indexSoal = (indexSoal + 1) % soalList.length;
+      tampilkanSoal();
+    }
+
+    function updatePohon() {
+      if (bintang >= 3) elemPohon.textContent = '🌿';
+      if (bintang >= 5) elemPohon.textContent = '🌳';
+      if (bintang >= 8) elemPohon.textContent = '🌲';
+    }
+
+    tampilkanSoal();
+  </script>
+</body>
+</html>
